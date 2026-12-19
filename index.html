@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>휴식 견적서</title>
+<meta name="claude:search" content="월 생활비와 쉬고 싶은 기간을 넣으면 일을 쉬는 동안 필요한 돈을 계산해 주는 휴식 자금 계산기. 지금 모아둔 돈과 한 달에 모으는 돈을 적으면 더 모아야 할 돈과 준비 기간도 알려 준다. 버터색 노란 배경 위에 검은 선으로 그린 반듯한 흰 종이 견적서 모양이고, 바로 쉴 수 있으면 빨간 도장이 찍힌다. 퇴사 자금, 갭이어, 안식년 계산기로도 쓸 수 있다.">
+<meta name="description" content="얼마를 모아야 걱정 없이 쉴 수 있을까? 월 생활비만 적으면 바로 나오는 뿅글이의 휴식 견적서.">
+<meta property="og:title" content="휴식 견적서">
+<meta property="og:description" content="얼마를 모아야 걱정 없이 쉴 수 있을까? 월 생활비만 적으면 바로 나오는 뿅글이의 휴식 견적서.">
+<meta name="theme-color" content="#FFE680">
+<meta name="format-detection" content="telephone=no">
+<meta name="color-scheme" content="only light">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<style>
+:root{
+  /* 버터색 책상 위의 반듯한 흰 견적서. 양식 선은 검정, 누르는 곳과 도장만 토마토색. 글자는 프리텐다드, 제목은 온글잎 몽글동심체로 쓴 글자를 그림(SVG)으로 넣었다 */
+  --desk:#FFE680; --paper:#fff; --text:#1E1E1E; --sub:#6C6A62;
+  --ink:#1E1E1E; --line:#E6E3D6; --dash:#ABA89B; --tint:#FFF8D9;
+  --accent:#F0421C; --accent-deep:#D2300E; --mark:#FFEE9E; --foot:rgba(30,30,30,.64);
+  --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  color-scheme:only light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--desk);color:var(--text);font:500 14px/1.6 var(--font);font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit;margin:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="inkpad" x="-15%" y="-15%" width="130%" height="130%">
+    <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="7" result="warp"/>
+    <feDisplacementMap in="SourceGraphic" in2="warp" scale="1.2" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+    <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="3" result="spots"/>
+    <feColorMatrix in="spots" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.5 1.62" result="mask"/>
+    <feComposite in="rough" in2="mask" operator="in"/>
+  </filter>
+</svg>
+
+<style>
+/* 공통: 책상, 종이, 양식 칸, 숫자 고치는 칸 */
+.desk{display:grid;gap:26px;max-width:620px;margin:0 auto;padding:14px 16px 6px}
+.col{display:grid;gap:26px;align-content:start;min-width:0}
+.sheet{position:relative;min-width:0;padding:0 14px 22px;background:var(--paper);box-shadow:0 1px 2px rgba(80,62,0,.14),0 20px 30px -22px rgba(80,62,0,.55)}
+table{width:100%;border-collapse:collapse;table-layout:fixed;border:2px solid var(--ink)}
+th,td{border:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:middle;font-weight:500}
+th{background:var(--tint);color:var(--ink);font-weight:700}
+tbody tr.mark > th,tbody tr.mark > td{background-color:var(--mark)}
+small{font-size:inherit}
+.hint{margin:14px 0 7px;font-size:13px;line-height:1.5;color:var(--sub)}
+.field{border:2px solid var(--ink)}
+.field + .field,.field + table,table + .field{margin-top:-2px}
+.field-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;padding:6px 10px;background:var(--tint);border-bottom:1px solid var(--line)}
+.field-h label{font-weight:700;color:var(--ink)}
+.field-h span{font-size:12.5px;color:var(--sub)}
+.stepper{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px 10px}
+.step{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0 0 2px;border:1.5px solid var(--ink);border-radius:50%;background:var(--paper);color:var(--ink);font-weight:600;font-size:22px;line-height:1;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.step:active{background:var(--tint)}
+.num{display:flex;align-items:baseline;justify-content:center;gap:5px;min-width:0}
+.num input{width:2.2em;min-width:0;padding:0 2px 1px;border:0;border-bottom:1.5px dashed var(--dash);border-radius:0;background:none;font-size:38px;font-weight:800;line-height:1.15;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--text);text-align:center;-webkit-appearance:none;appearance:none}
+.num input:focus{outline:none;border-bottom:1.5px solid var(--accent);background:var(--tint)}
+.num input.long{font-size:30px}
+.unit{font-size:17px;font-weight:700;white-space:nowrap}
+.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.opt{position:relative;height:44px;padding:0;border:0;border-left:1px solid var(--line);background:none;font-weight:600;font-size:14px;color:var(--text);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.opt:first-child{border-left:0}
+.opt:active{background:var(--tint)}
+.opt[aria-pressed="true"]{font-weight:800}
+.ring{position:absolute;left:10%;top:5px;width:80%;height:calc(100% - 10px);overflow:visible;pointer-events:none}
+.ring path{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:1.03;stroke-dashoffset:1.03;transition:stroke-dashoffset .32s ease-out}
+.opt[aria-pressed="true"] .ring path{stroke-dashoffset:0}
+.big{display:inline-block;font-weight:900;letter-spacing:-.025em;line-height:1.15;white-space:nowrap}
+.big small{margin-left:.1em;font-size:.5em;font-weight:800;letter-spacing:0}
+.tick{animation:tick .2s ease-out}
+@keyframes tick{from{opacity:.15;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media (min-width:1040px){
+  .desk{grid-template-columns:minmax(0,560px) minmax(0,500px);max-width:1160px;gap:44px;padding:30px 28px 10px;align-items:start}
+  .sheet{padding:0 24px 26px}
+}
+</style>
+
+<main class="desk">
+<div class="col">
+
+<style>
+/* 본문: 견적서 */
+.pad{margin:0 -14px}
+.pad::before{content:"";display:block;height:12px;background:var(--ink)}
+.pad::after{content:"";display:block;height:14px;background:radial-gradient(circle,var(--desk) 0 2.3px,transparent 2.8px) center/15px 14px repeat-x}
+.title{margin:16px 0 0;line-height:0}
+.title-art{display:block;width:190px;max-width:76%;height:auto;margin:0 auto;fill:var(--text)}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.title::after{content:"";display:block;width:216px;max-width:84%;margin:12px auto 0;border-top:3px double var(--ink)}
+.maker{margin:7px 0 0;text-align:center;font-size:12px;font-weight:600;letter-spacing:.12em;color:var(--sub)}
+.total{display:grid;grid-template-columns:78px minmax(0,1fr);margin-top:16px;border:2px solid var(--ink)}
+.total-h{display:grid;place-items:center;padding:6px 4px;background:var(--tint);border-right:1px solid var(--line);color:var(--ink);font-weight:700;text-align:center;line-height:1.35}
+.total-v{min-width:0;padding:11px 14px 12px;overflow:hidden}
+.total-v .big{font-size:46px}
+.items{margin-top:-2px}
+.items .q{width:58px}
+.items .a{width:100px}
+.items thead th{padding:5px 4px;text-align:center;font-size:12.5px;letter-spacing:.3em;text-indent:.3em}
+.items tbody th{padding:9px 10px 8px;background-color:transparent;color:var(--text);line-height:1.4}
+.items tbody th small{display:block;margin-top:1px;font-weight:500;font-size:13px;color:var(--sub)}
+.items td{padding:6px 4px;font-size:14px;font-weight:600;text-align:center}
+.items td.amt{padding-right:10px;font-size:15.5px;font-weight:800;text-align:right}
+.items .blank td{padding:6px;font-size:11.5px;font-weight:500;color:var(--sub);letter-spacing:.5em;text-indent:.5em}
+.items tfoot th{text-align:center;letter-spacing:.5em;text-indent:.5em}
+.items tfoot td{font-size:18px;font-weight:900}
+.basis{margin-top:12px;font-size:13px}
+.basis summary{display:flex;align-items:center;gap:8px;width:fit-content;min-height:44px;padding:5px 8px 5px 0;color:var(--ink);font-weight:700;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
+.basis summary::-webkit-details-marker{display:none}
+.basis summary::before{content:"+";display:grid;place-items:center;width:24px;height:24px;padding-bottom:2px;border:1.5px solid var(--ink);border-radius:50%;font-size:16px;line-height:1}
+.basis[open] summary::before{content:"−"}
+.basis p{margin:4px 0 8px;color:var(--sub)}
+.basis th{width:46%;font-size:13px}
+.basis td{padding:6px 10px;text-align:right;white-space:nowrap}
+.basis input{width:4.4em;padding:0 2px 1px;border:0;border-bottom:1.5px dashed var(--dash);border-radius:0;background:none;font-size:18px;font-weight:800;line-height:1.3;color:var(--text);text-align:right;-webkit-appearance:none;appearance:none}
+.basis input:focus{outline:none;border-bottom:1.5px solid var(--accent);background:var(--tint)}
+.basis td span{margin-left:5px;font-size:13px;font-weight:700}
+.reset{display:block;margin:8px 0 0 auto;padding:12px 2px 6px;border:0;border-bottom:1px solid currentColor;background:none;color:var(--sub);font-weight:700;font-size:12.5px;cursor:pointer}
+@media (min-width:560px){.title-art{width:216px}.title::after{width:244px}}
+@media (min-width:1040px){.pad{margin:0 -24px}}
+</style>
+
+<article class="sheet sheet-main" aria-labelledby="t-main">
+  <div class="pad" aria-hidden="true"></div>
+  <h1 id="t-main" class="title"><span class="sr">휴식 견적서</span><svg class="title-art" viewBox="13 -720 3636 833" aria-hidden="true" focusable="false"><path d="M396 -708Q411 -712 426 -700Q442 -687 442 -670Q442 -658 434 -652Q427 -645 407 -639Q390 -635 302 -631Q214 -627 202 -631Q184 -636 179 -652Q174 -669 186 -687Q192 -696 208 -698Q224 -701 298 -704Q393 -706 396 -708ZM388 -602Q438 -612 468 -600Q499 -587 499 -557Q499 -540 485 -534Q471 -528 426 -526Q185 -515 158 -510Q138 -506 126 -525Q114 -544 124 -563Q131 -577 147 -582Q163 -586 226 -590Q288 -595 308 -597Q327 -599 355 -600Q377 -600 388 -602ZM248 -479Q278 -488 322 -483Q366 -478 396 -461Q443 -435 456 -392Q468 -348 443 -310Q418 -271 366 -258Q303 -242 249 -250Q195 -257 166 -288Q144 -310 140 -338Q136 -367 148 -394Q159 -421 186 -444Q212 -467 248 -479ZM320 -403Q291 -410 264 -401Q237 -392 228 -376Q219 -359 229 -339Q241 -321 276 -317Q310 -313 342 -324Q373 -334 378 -353Q383 -372 370 -384Q356 -395 320 -403ZM518 -217Q565 -219 577 -218Q589 -216 597 -204Q612 -180 599 -162Q586 -144 553 -144Q534 -144 506 -141Q477 -138 474 -136Q472 -134 475 -36Q478 61 474 79Q469 97 439 97Q413 97 408 72Q402 48 395 -97L393 -135H335Q327 -136 315 -136Q276 -137 270 -133Q264 -129 264 -104Q265 -96 265 -91Q265 -49 267 10Q270 61 268 72Q266 82 251 92Q233 105 214 97Q200 91 196 66Q192 42 190 -49Q189 -129 186 -132Q184 -134 117 -136Q55 -137 40 -144Q25 -150 25 -176Q25 -198 39 -205Q53 -212 93 -210Q121 -208 300 -211Q480 -214 518 -217ZM875 -625Q903 -633 917 -612Q931 -592 917 -562Q910 -547 906 -534Q902 -524 891 -502Q881 -482 882 -479Q885 -472 928 -442Q972 -413 1001 -399Q1032 -383 1033 -354Q1034 -326 1004 -320Q993 -318 959 -334Q925 -351 891 -376Q857 -400 849 -403Q841 -406 837 -396Q826 -369 776 -314Q760 -295 742 -294Q724 -293 713 -310Q702 -327 708 -343Q714 -359 758 -429Q804 -501 838 -579Q857 -620 875 -625ZM1161 -605Q1173 -612 1191 -608Q1209 -605 1216 -593Q1220 -587 1220 -470Q1221 -352 1217 -340Q1213 -324 1198 -316Q1182 -308 1168 -314Q1152 -322 1149 -341Q1146 -360 1146 -467Q1145 -563 1147 -580Q1149 -597 1161 -605ZM1051 -241Q1105 -247 1136 -245Q1166 -243 1177 -236Q1188 -228 1195 -208Q1204 -177 1205 -100Q1206 -22 1197 -5Q1189 11 1172 18Q1154 24 1140 17Q1128 11 1126 -5Q1123 -21 1126 -62Q1129 -100 1127 -133L1125 -166H1095Q1026 -166 953 -155Q831 -138 816 -146Q785 -162 791 -188Q797 -213 832 -217Q885 -222 915 -227Q953 -232 1051 -241ZM2159 -622Q2173 -628 2190 -622Q2207 -617 2213 -605Q2219 -591 2222 -460Q2225 -330 2219 -312Q2213 -297 2195 -292Q2177 -287 2160 -297Q2150 -304 2147 -312Q2144 -320 2143 -348L2142 -382H2131Q2116 -381 2078 -373Q2051 -367 2042 -366Q2032 -365 2024 -369Q2007 -378 2007 -400Q2007 -421 2023 -434Q2033 -441 2068 -448Q2102 -456 2125 -456Q2139 -456 2142 -460Q2146 -464 2146 -480Q2146 -497 2140 -498Q2134 -500 2097 -493Q2056 -484 2040 -492Q2023 -500 2023 -528Q2023 -547 2042 -555Q2061 -563 2120 -570Q2133 -571 2136 -574Q2140 -577 2141 -590Q2145 -615 2159 -622ZM1864 -610Q1947 -617 1972 -599Q1996 -581 1984 -522Q1973 -468 1944 -420Q1914 -373 1861 -320Q1784 -243 1753 -287Q1740 -305 1747 -319Q1754 -333 1793 -365Q1832 -397 1864 -444Q1896 -490 1902 -523Q1904 -531 1898 -532Q1891 -534 1862 -532Q1829 -529 1786 -527Q1742 -525 1736 -526Q1715 -531 1716 -560Q1717 -588 1739 -596Q1748 -600 1864 -610ZM1824 -228Q1829 -229 1845 -228Q1866 -227 1874 -212Q1881 -198 1879 -160Q1877 -136 1880 -101Q1884 -66 1889 -59Q1893 -53 1904 -51Q1916 -49 1946 -51Q1972 -52 2035 -55Q2152 -60 2184 -66Q2214 -71 2230 -66Q2245 -61 2253 -43Q2261 -25 2254 -14Q2248 -2 2222 7Q2207 12 2062 20Q1917 27 1885 24Q1839 20 1819 -18Q1799 -56 1799 -142Q1799 -189 1804 -206Q1809 -224 1824 -228ZM2877 -624Q2890 -630 2907 -623Q2924 -616 2930 -603Q2936 -590 2936 -482Q2935 -373 2929 -362Q2921 -349 2902 -345Q2882 -341 2871 -350Q2856 -364 2860 -412Q2865 -474 2859 -476Q2853 -478 2805 -469Q2765 -462 2750 -461Q2734 -460 2728 -466Q2721 -471 2717 -489Q2712 -511 2722 -522Q2733 -534 2764 -539Q2798 -543 2808 -545Q2824 -547 2835 -547Q2849 -547 2853 -551Q2857 -555 2857 -569Q2857 -616 2877 -624ZM2556 -619Q2583 -623 2612 -622Q2641 -622 2650 -618Q2683 -603 2682 -562Q2681 -521 2647 -473Q2634 -454 2638 -448Q2643 -442 2683 -422Q2722 -402 2730 -394Q2737 -387 2737 -366Q2737 -352 2728 -343Q2717 -331 2696 -336Q2674 -340 2623 -367L2580 -389L2567 -376Q2555 -363 2546 -357Q2544 -355 2534 -347Q2523 -339 2516 -334Q2440 -276 2418 -318Q2409 -336 2416 -350Q2423 -365 2448 -383Q2489 -410 2518 -440Q2546 -469 2577 -514Q2597 -544 2592 -547Q2586 -551 2519 -538Q2454 -526 2434 -527Q2415 -528 2408 -543Q2397 -564 2410 -580Q2422 -597 2453 -602Q2492 -608 2518 -612Q2533 -615 2556 -619ZM2795 -251Q2853 -256 2876 -248Q2898 -241 2906 -215Q2913 -192 2914 -117Q2914 -42 2908 -15Q2905 -2 2900 4Q2895 10 2884 15Q2857 28 2844 10Q2831 -7 2836 -49Q2839 -67 2838 -106Q2837 -144 2834 -161Q2833 -168 2830 -170Q2828 -171 2814 -172Q2777 -174 2640 -159Q2557 -150 2542 -150Q2526 -149 2515 -153Q2489 -163 2489 -189Q2489 -212 2500 -218Q2510 -225 2552 -227Q2596 -230 2611 -232Q2662 -240 2734 -246Q2787 -250 2795 -251ZM3583 -566Q3607 -571 3618 -558Q3629 -544 3629 -510Q3629 -488 3632 -438Q3636 -359 3638 -212Q3639 -66 3635 -58Q3626 -40 3606 -35Q3587 -30 3575 -42Q3566 -51 3564 -75Q3562 -99 3561 -192Q3561 -307 3559 -323Q3558 -340 3554 -342Q3551 -343 3516 -339Q3449 -332 3425 -335Q3401 -338 3391 -353Q3373 -381 3387 -400Q3394 -408 3407 -410Q3420 -413 3476 -417Q3546 -422 3548 -424Q3551 -425 3552 -482Q3552 -533 3557 -547Q3562 -561 3583 -566ZM3225 -547Q3239 -556 3254 -552Q3269 -547 3280 -532Q3290 -516 3278 -466Q3260 -396 3257 -372Q3254 -349 3260 -340Q3271 -325 3312 -286Q3353 -246 3385 -222Q3420 -195 3430 -181Q3440 -167 3440 -145Q3441 -87 3357 -145Q3314 -175 3255 -233Q3226 -261 3221 -258Q3219 -257 3215 -247Q3183 -166 3150 -131Q3118 -96 3094 -118Q3080 -131 3081 -146Q3082 -162 3097 -195Q3140 -284 3150 -310Q3168 -360 3174 -380Q3175 -388 3188 -437Q3200 -484 3204 -503Q3211 -537 3225 -547Z"/></svg></h1>
+  <p class="maker">- 뿅글이 제작 -</p>
+
+  <div class="total" aria-live="polite">
+    <div class="total-h">합계<br>금액</div>
+    <div class="total-v"><strong class="big" data-o="need" data-fit>4,000<small>만</small><small>&nbsp;원</small></strong></div>
+  </div>
+
+  <p class="hint">숫자를 누르면 뿅아리 숫자로 바로 고칠 수 있어요.</p>
+
+  <div class="field">
+    <div class="field-h"><label for="in-live">월 생활비</label><span>주거비·보험료·대출 상환액까지 포함</span></div>
+    <div class="stepper">
+      <button type="button" class="step" id="step-L-down" data-step="L:-10" aria-label="월 생활비 10만 원 줄이기">−</button>
+      <span class="num"><input id="in-live" inputmode="numeric" autocomplete="off" enterkeyhint="done" value="200" data-k="L"><span class="unit">만 원</span></span>
+      <button type="button" class="step" id="step-L-up" data-step="L:10" aria-label="월 생활비 10만 원 늘리기">+</button>
+    </div>
+    <div class="opts" role="group" aria-label="월 생활비 고르기">
+      <button type="button" class="opt" id="opt-L-150" data-set="L:150" aria-pressed="false">150만<svg class="ring" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M30 5C10 7 3 16 5 24c3 11 29 14 51 13 24-1 41-8 39-19C93 6 66 2 42 3c-9 .4-17 2-23 5"/></svg></button>
+      <button type="button" class="opt" id="opt-L-200" data-set="L:200" aria-pressed="true">200만<svg class="ring" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M30 5C10 7 3 16 5 24c3 11 29 14 51 13 24-1 41-8 39-19C93 6 66 2 42 3c-9 .4-17 2-23 5"/></svg></button>
+      <button type="button" class="opt" id="opt-L-250" data-set="L:250" aria-pressed="false">250만<svg class="ring" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M30 5C10 7 3 16 5 24c3 11 29 14 51 13 24-1 41-8 39-19C93 6 66 2 42 3c-9 .4-17 2-23 5"/></svg></button>
+      <button type="button" class="opt" id="opt-L-300" data-set="L:300" aria-pressed="false">300만<svg class="ring" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M30 5C10 7 3 16 5 24c3 11 29 14 51 13 24-1 41-8 39-19C93 6 66 2 42 3c-9 .4-17 2-23 5"/></svg></button>
+    </div>
+  </div>
+
+  <div class="field">
+    <div class="field-h"><label for="in-rest">쉬고 싶은 기간</label><span>아무것도 안 하고 푹 쉬는 기간</span></div>
+    <div class="stepper">
+      <button type="button" class="step" id="step-R-down" data-step="R:-1" aria-label="쉬는 기간 1개월 줄이기">−</button>
+      <span class="num"><input id="in-rest" inputmode="numeric" autocomplete="off" enterkeyhint="done" value="12" data-k="R"><span class="unit">개월</span></span>
+      <button type="button" class="step" id="step-R-up" data-step="R:1" aria-label="쉬는 기간 1개월 늘리기">+</button>
+    </div>
+    <div class="opts" role="group" aria-label="쉬는 기간 고르기">
+      <button type="button" class="opt" id="opt-R-2" data-set="R:2" aria-pressed="false">2개월<svg class="ring" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M30 5C10 7 3 16 5 24c3 11 29 14 51 13 24-1 41-8 39-19C93 6 66 2 42 3c-9 .4-17 2-23 5"/></svg></button>
+      <button type="button" class="opt" id="opt-R-3" data-set="R:3" aria-pressed="false">3개월<svg class="ring" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M30 5C10 7 3 16 5 24c3 11 29 14 51 13 24-1 41-8 39-19C93 6 66 2 42 3c-9 .4-17 2-23 5"/></svg></button>
+      <button type="button" class="opt" id="opt-R-6" data-set="R:6" aria-pressed="false">6개월<svg class="ring" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M30 5C10 7 3 16 5 24c3 11 29 14 51 13 24-1 41-8 39-19C93 6 66 2 42 3c-9 .4-17 2-23 5"/></svg></button>
+      <button type="button" class="opt" id="opt-R-12" data-set="R:12" aria-pressed="true">1년<svg class="ring" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M30 5C10 7 3 16 5 24c3 11 29 14 51 13 24-1 41-8 39-19C93 6 66 2 42 3c-9 .4-17 2-23 5"/></svg></button>
+    </div>
+  </div>
+
+  <table class="items">
+    <colgroup><col><col class="q"><col class="a"></colgroup>
+    <thead>
+      <tr><th scope="col">품명</th><th scope="col">수량</th><th scope="col">금액</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">쉬는 동안 생활비<small data-o="n1">월 200만&nbsp;원 × 12개월</small></th>
+        <td data-o="q1">12개월</td>
+        <td class="amt" data-o="a1">2,400만&nbsp;원</td>
+      </tr>
+      <tr>
+        <th scope="row">다시 월급 받을 때까지<small data-o="n2">구직 4개월 + 첫 월급 1개월</small></th>
+        <td data-o="q2">5개월</td>
+        <td class="amt" data-o="a2">1,000만&nbsp;원</td>
+      </tr>
+      <tr>
+        <th scope="row">비상금</th>
+        <td>1식</td>
+        <td class="amt" data-o="a3">300만&nbsp;원</td>
+      </tr>
+      <tr>
+        <th scope="row">여가비<small>여행도 가고, 해보고 싶던 것도 해야죠</small></th>
+        <td>1식</td>
+        <td class="amt" data-o="a4">300만&nbsp;원</td>
+      </tr>
+      <tr class="blank"><td colspan="3">이하 여백</td></tr>
+    </tbody>
+    <tfoot>
+      <tr><th scope="row" colspan="2">합계</th><td class="amt" data-o="need2">4,000만&nbsp;원</td></tr>
+    </tfoot>
+  </table>
+
+  <details class="basis">
+    <summary>상세 견적기준 바꾸기</summary>
+    <p>구직 기간이나 비상금은 뿅아리 상황에 맞게 바꿔도 돼요.</p>
+    <table>
+      <tbody>
+        <tr><th scope="row"><label for="in-job">구직 기간</label></th><td><input id="in-job" inputmode="numeric" autocomplete="off" enterkeyhint="done" value="4" data-k="J"><span>개월</span></td></tr>
+        <tr><th scope="row"><label for="in-pay">첫 월급 받기까지</label></th><td><input id="in-pay" inputmode="numeric" autocomplete="off" enterkeyhint="done" value="1" data-k="P"><span>개월</span></td></tr>
+        <tr><th scope="row"><label for="in-emg">비상금</label></th><td><input id="in-emg" inputmode="numeric" autocomplete="off" enterkeyhint="done" value="300" data-k="E"><span>만 원</span></td></tr>
+        <tr><th scope="row"><label for="in-fun">여가비</label></th><td><input id="in-fun" inputmode="numeric" autocomplete="off" enterkeyhint="done" value="300" data-k="F"><span>만 원</span></td></tr>
+      </tbody>
+    </table>
+    <button type="button" class="reset" id="reset">예시 숫자로 되돌리기</button>
+  </details>
+</article>
+
+</div>
+<div class="col">
+
+<style>
+/* 붙임 1: 준비 기간 */
+.att-h{display:flex;align-items:center;gap:10px;padding-top:18px}
+.att-no{flex:none;padding:1px 8px;border:1.5px solid var(--ink);color:var(--ink);font-weight:800;font-size:12px;line-height:1.6}
+.att-h h2{margin:0;font-weight:800;font-size:19px;line-height:1.3;letter-spacing:-.01em}
+.lead{margin:5px 0 12px;font-size:13px;color:var(--sub)}
+.result th{width:118px;padding:7px 10px;font-size:13px;line-height:1.35}
+.result td{position:relative;height:52px;padding:7px 12px;font-size:17px;font-weight:800}
+.result .big{font-size:26px}
+.result .when,.result .sub{display:block;margin-top:1px;font-size:13px;font-weight:600;color:var(--sub)}
+.stamp{display:inline-block;margin:3px 0 3px 3px;padding:0 11px 0 14px;border:2.5px solid var(--accent);outline:1px solid var(--accent);outline-offset:2px;color:var(--accent);font-weight:900;font-size:19px;line-height:1.55;letter-spacing:.18em;transform:rotate(-6deg);mix-blend-mode:multiply;opacity:.94;filter:url(#inkpad)}
+.stamp.thunk{animation:thunk .2s cubic-bezier(.2,1.5,.4,1)}
+@keyframes thunk{from{opacity:0;transform:rotate(-13deg) scale(1.7)}to{opacity:.94;transform:rotate(-6deg) scale(1)}}
+.sub-h{margin:20px 0 0;font-weight:800;font-size:15px}
+.sub-h + .hint{margin:1px 0 7px}
+.cmp th{padding:6px 2px;text-align:center;font-size:12px;line-height:1.3}
+.cmp td{padding:10px 2px 9px;font-size:14.5px;font-weight:700;line-height:1.25;text-align:center}
+.cmp tbody tr{cursor:pointer}
+.cmp button{padding:0 2px 1px;border:0;border-bottom:1.5px dashed var(--dash);background:none;font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cmp .ok{display:inline-block;padding:0 5px;border:1.5px solid var(--accent);color:var(--accent-deep);font-weight:800;font-size:11.5px;line-height:1.6;white-space:nowrap;transform:rotate(-3deg)}
+</style>
+
+<article class="sheet sheet-a1" aria-labelledby="t-a1">
+  <header class="att-h"><span class="att-no">붙임 1</span><h2 id="t-a1">준비 기간</h2></header>
+  <p class="lead">지금 통장 사정을 적으면 언제부터 쉴 수 있는지 계산해 드려요.</p>
+
+  <div class="field">
+    <div class="field-h"><label for="in-save">지금 모아둔 돈</label><span>휴식 자금으로 쓸 수 있는 돈</span></div>
+    <div class="stepper">
+      <button type="button" class="step" id="step-S-down" data-step="S:-100" aria-label="모아둔 돈 100만 원 줄이기">−</button>
+      <span class="num"><input id="in-save" inputmode="numeric" autocomplete="off" enterkeyhint="done" value="2,000" data-k="S"><span class="unit">만 원</span></span>
+      <button type="button" class="step" id="step-S-up" data-step="S:100" aria-label="모아둔 돈 100만 원 늘리기">+</button>
+    </div>
+  </div>
+  <div class="field">
+    <div class="field-h"><label for="in-month">한 달에 모으는 돈</label><span>월급에서 생활비 빼고 남는 돈</span></div>
+    <div class="stepper">
+      <button type="button" class="step" id="step-M-down" data-step="M:-10" aria-label="한 달에 모으는 돈 10만 원 줄이기">−</button>
+      <span class="num"><input id="in-month" inputmode="numeric" autocomplete="off" enterkeyhint="done" value="150" data-k="M"><span class="unit">만 원</span></span>
+      <button type="button" class="step" id="step-M-up" data-step="M:10" aria-label="한 달에 모으는 돈 10만 원 늘리기">+</button>
+    </div>
+  </div>
+
+  <table class="result" aria-live="polite">
+    <tbody>
+      <tr><th scope="row">필요한 돈</th><td data-o="need2">4,000만&nbsp;원</td></tr>
+      <tr><th scope="row">더 모아야 할 돈</th><td><strong class="big" data-o="short">2,000<small>만</small><small>&nbsp;원</small></strong></td></tr>
+      <tr><th scope="row">준비 기간</th><td><strong class="big" data-o="prep">14<small>개월</small></strong><span class="when" data-o="when">2028년 2월쯤부터 가능</span><span class="stamp" data-o="stamp" hidden>지금 가능</span></td></tr>
+      <tr><th scope="row">지금 바로 쉰다면</th><td><span data-o="now">2개월까지 가능</span><span class="sub" data-o="nowSub" hidden></span></td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="sub-h">기간을 바꿔보면</h3>
+  <p class="hint">기간을 누르면 견적서도 같이 바뀌어요.</p>
+  <table class="cmp">
+    <thead>
+      <tr><th scope="col">쉬는 기간</th><th scope="col">필요한 돈</th><th scope="col">더 모아야 할 돈</th><th scope="col">준비 기간</th></tr>
+    </thead>
+    <tbody data-o="cmp">
+      <tr data-r="2"><td><button type="button" id="cmp-2">2개월</button></td><td>2,000만</td><td>0원</td><td><span class="ok">지금 가능</span></td></tr>
+      <tr data-r="3"><td><button type="button" id="cmp-3">3개월</button></td><td>2,200만</td><td>200만</td><td>2개월</td></tr>
+      <tr data-r="6"><td><button type="button" id="cmp-6">6개월</button></td><td>2,800만</td><td>800만</td><td>6개월</td></tr>
+      <tr data-r="12" class="mark"><td><button type="button" id="cmp-12">1년</button></td><td>4,000만</td><td>2,000만</td><td>14개월</td></tr>
+    </tbody>
+  </table>
+</article>
+
+<style>
+/* 붙임 2: 생활비별 필요 자금, 비고 */
+.ref{margin-top:12px}
+.ref th,.ref td{padding:9px 4px;text-align:center}
+.ref thead th{font-size:12.5px}
+.ref tbody th{background-color:transparent;color:var(--text)}
+.ref td{font-weight:800;font-size:15px}
+.ref .mine{display:block;font-weight:600;font-size:11.5px;line-height:1.2;color:var(--sub)}
+.cap{margin:8px 0 0;font-size:13px;line-height:1.55;color:var(--sub)}
+.notes{margin-top:20px;padding-top:12px;border-top:3px double var(--ink)}
+.notes h3{margin:0 0 6px;color:var(--ink);font-weight:800;font-size:13px;letter-spacing:.5em}
+.notes ol{display:grid;gap:6px;margin:0;padding-left:1.4em;font-size:13px;line-height:1.6}
+.foot{max-width:620px;margin:0 auto;padding:22px 16px 40px;color:var(--foot);font-size:12.5px;line-height:1.75;text-align:center}
+.foot p{margin:0}
+</style>
+
+<article class="sheet" aria-labelledby="t-a2">
+  <header class="att-h"><span class="att-no">붙임 2</span><h2 id="t-a2">생활비별 필요 자금</h2></header>
+  <table class="ref">
+    <thead>
+      <tr><th scope="col">월 생활비</th><th scope="col">6개월 휴식</th><th scope="col">1년 휴식</th></tr>
+    </thead>
+    <tbody data-o="ref">
+      <tr><th scope="row">150만&nbsp;원</th><td>2,250만&nbsp;원</td><td>3,150만&nbsp;원</td></tr>
+      <tr class="mark"><th scope="row">200만&nbsp;원</th><td>2,800만&nbsp;원</td><td>4,000만&nbsp;원</td></tr>
+      <tr><th scope="row">250만&nbsp;원</th><td>3,350만&nbsp;원</td><td>4,850만&nbsp;원</td></tr>
+      <tr><th scope="row">300만&nbsp;원</th><td>3,900만&nbsp;원</td><td>5,700만&nbsp;원</td></tr>
+    </tbody>
+  </table>
+  <p class="cap" data-o="cap">다시 월급 받을 때까지 5개월, 비상금과 여가비 600만&nbsp;원을 넣은 금액이에요.</p>
+
+  <section class="notes" aria-labelledby="t-note">
+    <h3 id="t-note">비고</h3>
+    <ol>
+      <li>생활비에는 월세·관리비 같은 주거비, 보험료, 대출 상환액처럼 쉬는 동안에도 꼬박꼬박 나가는 돈을 모두 넣어 주세요.</li>
+      <li>준비 기간은 더 모아야 할 돈을 한 달에 모으는 돈으로 나눠서 올림했어요. 이자나 투자 수익은 넣지 않았어요.</li>
+      <li>계산 결과는 참고용 예시예요. 실제로 필요한 돈은 뿅아리 상황에 따라 달라질 수 있어요.</li>
+    </ol>
+  </section>
+</article>
+
+</div>
+</main>
+
+<footer class="foot">
+  <p>이 페이지는 뿅글이가 뿅아리들을 위해 만들었어요.</p>
+  <p>내용을 무단으로 복제·배포할 경우 법적 조치를 취할 수 있습니다.</p>
+</footer>
+
+<script>
+(() => {
+  'use strict';
+
+  /*LOGIC-START*/
+  /* 모든 금액은 만 원 단위 정수.
+     L 월 생활비, R 쉬는 기간(개월), J 구직 기간, P 첫 월급 받기까지, E 비상금, F 여가비, S 모아둔 돈, M 한 달에 모으는 돈 */
+  const DEF = { L: 200, R: 12, J: 4, P: 1, E: 300, F: 300, S: 2000, M: 150 };
+  const LIM = { L: [10, 2000], R: [1, 60], J: [0, 24], P: [0, 6], E: [0, 99990], F: [0, 99990], S: [0, 999990], M: [0, 9990] };
+  const PERIODS = [2, 3, 6, 12];
+  const LIVINGS = [150, 200, 250, 300];
+
+  const clamp = (k, v) => Math.min(LIM[k][1], Math.max(LIM[k][0], v));
+
+  const calc = (s, R = s.R, L = s.L) => {
+    const gap = s.J + s.P;
+    const rest = L * R;
+    const back = L * gap;
+    const need = rest + back + s.E + s.F;
+    const short = Math.max(0, need - s.S);
+    const prep = short === 0 ? 0 : s.M > 0 ? Math.ceil(short / s.M) : Infinity;
+    return { gap, rest, back, need, short, prep };
+  };
+
+  /* 지금 통장으로 바로 쉴 수 있는 개월 수 */
+  const restNow = s => (s.L > 0 ? Math.max(0, Math.floor((s.S - s.E - s.F - s.L * (s.J + s.P)) / s.L)) : 0);
+
+  const num = v => v.toLocaleString('ko-KR');
+  const won = (v, unit = '\u00A0원') => {
+    if (v === 0) return '0원';
+    const eok = Math.floor(v / 10000), man = v % 10000;
+    return [eok ? num(eok) + '억' : '', man ? num(man) + '만' : ''].filter(Boolean).join(' ') + unit;
+  };
+  /* 큰 숫자용: 숫자는 크게, 단위는 작게 */
+  const wonBig = v => {
+    if (v === 0) return '0<small>원</small>';
+    const eok = Math.floor(v / 10000), man = v % 10000;
+    return [eok ? num(eok) + '<small>억</small>' : '', man ? num(man) + '<small>만</small>' : ''].filter(Boolean).join(' ') + '<small>\u00A0원</small>';
+  };
+
+  const per = n => (n % 12 === 0 ? n / 12 + '년' : n + '개월');
+  const monthAfter = (m, from = new Date()) => {
+    const d = new Date(from.getFullYear(), from.getMonth() + m, 1);
+    return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월쯤';
+  };
+  /*LOGIC-END*/
+
+  const state = { ...DEF };
+  const $$ = s => [...document.querySelectorAll(s)];
+  const outs = {};
+  $$('[data-o]').forEach(e => (outs[e.dataset.o] ||= []).push(e));
+  const inputs = Object.fromEntries($$('input[data-k]').map(e => [e.dataset.k, e]));
+  const reduced = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let ready = false, wasOk = false;
+
+  const replay = (el, cls) => { if (!ready || reduced) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
+  const put = (key, text) => { for (const el of outs[key] || []) if (el.textContent !== text) el.textContent = text; };
+  const last = new WeakMap();
+  const putBig = (key, html) => {
+    for (const el of outs[key] || []) { if (last.get(el) === html) continue; last.set(el, html); el.innerHTML = html; replay(el, 'tick'); }
+  };
+  const show = (key, on) => { for (const el of outs[key] || []) el.hidden = !on; };
+
+  const fit = el => {
+    el.style.fontSize = '';
+    const room = el.parentElement.clientWidth - 28;
+    let px = parseFloat(getComputedStyle(el).fontSize);
+    while (el.offsetWidth > room && px > 26) { px -= 2; el.style.fontSize = px + 'px'; }
+  };
+
+  const sizeInput = el => { const n = el.value.length; el.classList.toggle('long', n >= 6); el.style.width = Math.max(1.5, n * 0.61 + 0.3) + 'em'; };
+  const writeInput = k => { const el = inputs[k]; if (!el) return; el.value = num(state[k]); if (el.closest('.num')) sizeInput(el); };
+
+  const render = () => {
+    const s = state, c = calc(s), today = new Date();
+
+    putBig('need', wonBig(c.need));
+    put('need2', won(c.need));
+    put('n1', '월 ' + won(s.L) + ' × ' + s.R + '개월');
+    put('q1', s.R + '개월');
+    put('a1', won(c.rest));
+    put('n2', '구직 ' + s.J + '개월 + 첫 월급 ' + s.P + '개월');
+    put('q2', c.gap + '개월');
+    put('a2', won(c.back));
+    put('a3', won(s.E));
+    put('a4', won(s.F));
+
+    /* 붙임 1 */
+    const ok = c.short === 0;
+    putBig('short', wonBig(c.short));
+    const waiting = !ok && c.prep === Infinity;
+    putBig('prep', ok || waiting ? '' : c.prep + '<small>개월</small>');
+    put('when', ok ? '' : waiting ? '한 달에 모으는 돈을 적어 주세요' : monthAfter(c.prep, today) + '부터 가능');
+    show('prep', !ok && !waiting); show('when', !ok); show('stamp', ok);
+    if (ok && !wasOk) for (const el of outs.stamp) replay(el, 'thunk');
+    wasOk = ok;
+
+    const n = restNow(s);
+    put('now', n >= 120 ? '10년 넘게 가능' : n >= 1 ? per(n) + '까지 가능' : '아직은 빠듯해요');
+    put('nowSub', n >= 1 ? '' : '1개월 쉬려면 ' + won(calc(s, 1).short) + ' 더 필요해요');
+    show('nowSub', n < 1);
+
+    const rows = [...new Set([...PERIODS, s.R])].sort((a, b) => a - b);
+    outs.cmp[0].innerHTML = rows.map(r => {
+      const x = calc(s, r);
+      const prep = x.short === 0 ? '<span class="ok">지금 가능</span>' : x.prep === Infinity ? '-' : x.prep + '개월';
+      return '<tr data-r="' + r + '"' + (r === s.R ? ' class="mark"' : '') + '><td><button type="button" id="cmp-' + r + '" aria-pressed="' + (r === s.R) + '">' + per(r) + '</button></td><td>' +
+        won(x.need, '') + '</td><td>' + won(x.short, '') + '</td><td>' + prep + '</td></tr>';
+    }).join('');
+
+    /* 붙임 2 */
+    const livings = [...new Set([...LIVINGS, s.L])].sort((a, b) => a - b);
+    outs.ref[0].innerHTML = livings.map(l =>
+      '<tr' + (l === s.L ? ' class="mark"' : '') + '><th scope="row">' + (LIVINGS.includes(l) ? '' : '<span class="mine">내 생활비</span>') + won(l) + '</th><td>' +
+      won(calc(s, 6, l).need) + '</td><td>' + won(calc(s, 12, l).need) + '</td></tr>').join('');
+    put('cap', '다시 월급 받을 때까지 ' + c.gap + '개월, 비상금과 여가비 ' + won(s.E + s.F) + '을 넣은 금액이에요.');
+
+    for (const b of $$('.opt')) { const [k, v] = b.dataset.set.split(':'); b.setAttribute('aria-pressed', String(state[k] === +v)); }
+    $$('[data-fit]').forEach(fit);
+  };
+
+  const syncInputs = () => { for (const k in inputs) if (document.activeElement !== inputs[k]) writeInput(k); };
+  const set = (k, v) => { state[k] = clamp(k, Math.round(v)); writeInput(k); render(); };
+
+  /* 숫자 직접 고치기 */
+  for (const k in inputs) {
+    const el = inputs[k];
+    el.addEventListener('input', () => {
+      const digits = el.value.replace(/[^\d]/g, '').slice(0, 7);
+      if (digits !== el.value.replace(/,/g, '')) el.value = digits;
+      if (el.closest('.num')) sizeInput(el);
+      if (digits === '') return;
+      const v = Math.min(LIM[k][1], parseInt(digits, 10));
+      state[k] = k === 'L' || k === 'R' ? Math.max(1, v) : v;
+      render();
+    });
+    /* 칸을 처음 누르면 숫자 전체가 선택돼서 바로 새 숫자를 쓸 수 있다 */
+    let fresh = false;
+    el.addEventListener('focus', () => { fresh = true; });
+    el.addEventListener('click', () => { if (!fresh) return; fresh = false; try { el.setSelectionRange(0, el.value.length); } catch (e) {} });
+    el.addEventListener('blur', () => { fresh = false; set(k, state[k]); });
+    el.addEventListener('keydown', e => { if (e.key === 'Enter') el.blur(); });
+  }
+
+  /* −/+ : 누르고 있으면 계속 바뀐다 */
+  const stepBy = b => { const [k, d] = b.dataset.step.split(':'); set(k, state[k] + +d); };
+  let holdTimer = 0, holdLoop = 0, held = false;
+  const release = () => { clearTimeout(holdTimer); clearInterval(holdLoop); holdTimer = holdLoop = 0; if (held) setTimeout(() => { held = false; }, 0); };
+  document.addEventListener('pointerdown', e => {
+    const b = e.target.closest && e.target.closest('.step');
+    if (!b || e.button) return;
+    held = false; release();
+    holdTimer = setTimeout(() => { held = true; holdLoop = setInterval(() => stepBy(b), 85); }, 420);
+  });
+  for (const t of ['pointerup', 'pointercancel', 'blur', 'scroll']) addEventListener(t, release, true);
+
+  document.addEventListener('click', e => {
+    const t = e.target.closest ? e.target : e.target.parentElement;
+    const step = t.closest('.step');
+    if (step) { if (held) { held = false; return; } stepBy(step); return; }
+    const opt = t.closest('.opt');
+    if (opt) { const [k, v] = opt.dataset.set.split(':'); set(k, +v); return; }
+    const row = t.closest('.cmp tbody tr');
+    if (row) { const r = +row.dataset.r; set('R', r); const again = outs.cmp[0].querySelector('tr[data-r="' + r + '"] button'); if (again) again.focus({ preventScroll: true }); return; }
+    if (t.closest('#reset')) { Object.assign(state, DEF); for (const k in inputs) writeInput(k); render(); }
+  });
+
+  addEventListener('resize', () => $$('[data-fit]').forEach(fit));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => $$('[data-fit]').forEach(fit));
+
+  /* 새 버전이 올라와 화면이 다시 열려도 적어 둔 숫자는 그대로 */
+  const hot = window.claude && window.claude.hot;
+  try { if (hot && hot.snapshot) hot.snapshot(() => ({ ...state })); } catch (e) {}
+
+  for (const k in inputs) writeInput(k);
+  render();
+  ready = true;
+
+  try {
+    if (hot && hot.ready) hot.ready(d => {
+      if (!d || typeof d !== 'object') return;
+      for (const k in DEF) if (Number.isFinite(d[k])) state[k] = clamp(k, Math.round(d[k]));
+      syncInputs(); render();
+    });
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
